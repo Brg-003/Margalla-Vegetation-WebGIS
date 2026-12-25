@@ -89,6 +89,51 @@ fetch('data/Margalla_Park_Boundary.geojson')
             }
         ).addTo(map);
 
+
+        // ==================================================
+        // 5. MAP LEGEND
+        // ==================================================
+
+        var legend = L.control({
+            position: 'bottomright'
+        });
+
+        legend.onAdd = function(map) {
+
+            var div = L.DomUtil.create('div', 'map-legend');
+
+            div.innerHTML = `
+                <h4>Vegetation & Forest Cover</h4>
+
+                <div class="legend-row">
+                    <span class="legend-color"
+                    style="background:#32cd32;"></span>
+                    All Vegetation (NDVI >= 0.20)
+                </div>
+
+                <div class="legend-row">
+                    <span class="legend-color"
+                    style="background:#006400;"></span>
+                    Forest / Dense Vegetation (NDVI >= 0.50)
+                </div>
+
+                <div class="legend-row">
+                    <span class="legend-color"
+                    style="background:#ff8c00;"></span>
+                    Non-Vegetation (NDVI < 0.20)
+                </div>
+
+                <div class="legend-row">
+                    <span class="legend-boundary"></span>
+                    National Park Boundary
+                </div>
+            `;
+
+            return div;
+        };
+
+        legend.addTo(map);
+
     })
 
     .catch(function(error) {
